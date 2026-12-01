@@ -610,7 +610,18 @@ PHEN_ADP_fnc_trackerTick = {
 
     {
         private _turret = _x;
-        if !(local _turret) then {continue};
+        //zeus placed = local to zeus client fix
+        if !(local _turret) then {
+            _commander = (effectiveCommander _turret);
+            _playerUsed = (((crew _turret) findIf { ((isPlayer _x) || { (!isNull (_x getVariable ["bis_fnc_moduleRemoteControl_owner", objNull])) }) }) isNotEqualTo -1);
+            _uavUsed = (((UAVControl _turret) select 1) isNotEqualTo "");
+            if ((!_playerUsed) && { (!_uavUsed) } && { (!isNull _commander) } && { (_now > (_turret getVariable ["PHEN_ADP_claimAt", 0])) }) then {
+                _turret setVariable ["PHEN_ADP_claimAt", _now + 5];
+                _turret setVariable ["acex_headless_blacklist", true, true];
+                (group _commander) setGroupOwner 2;
+            };
+            continue
+        };
 
         private _configSetup = _turret getVariable ["PHEN_ADP_configSetup", createHashMap];
         private _range = (_configSetup getOrDefault ["range", 0]) * PHEN_ADP_rangeMultiplier;
