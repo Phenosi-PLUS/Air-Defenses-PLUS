@@ -157,6 +157,26 @@
 ] call CBA_fnc_addSetting;
 
 [
+    "PHEN_ADP_minAngle",
+    "SLIDER",
+    [localize "STR_PHEN_ADP_MinAngle", localize "STR_PHEN_ADP_MinAngle_Desc"],
+    ["Air Defenses PLUS", localize "STR_PHEN_ADP_Cat_Tuning"],
+    [0, 45, 3, 0],
+    1,
+    {}
+] call CBA_fnc_addSetting;
+
+[
+    "PHEN_ADP_minHeight",
+    "SLIDER",
+    [localize "STR_PHEN_ADP_MinHeight", localize "STR_PHEN_ADP_MinHeight_Desc"],
+    ["Air Defenses PLUS", localize "STR_PHEN_ADP_Cat_Tuning"],
+    [0, 500, 25, 0],
+    1,
+    {}
+] call CBA_fnc_addSetting;
+
+[
     "PHEN_ADP_alarmEnabled",
     "CHECKBOX",
     [localize "STR_PHEN_ADP_AlarmEnabled", localize "STR_PHEN_ADP_AlarmEnabled_Desc"],

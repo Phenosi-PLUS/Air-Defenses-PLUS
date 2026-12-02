@@ -364,6 +364,46 @@
 				<Russian>Шанс, что перехватчик, дошедший до цели, действительно её уничтожит. Ниже 1 снаряд выживает и продолжает лететь на вас.</Russian>
 				<German>Chance, dass ein Abfangflugkörper, der sein Ziel erreicht, es auch wirklich zerstört. Unter 1 überlebt die Granate und kommt weiter auf Sie zu.</German>
 			</Key>
+			<Key ID="STR_PHEN_ADP_MinAngle">
+				<English>Minimum Engage Angle (degrees)</English>
+				<Czech>Minimální úhel zásahu (stupně)</Czech>
+				<French>Angle minimal d'engagement (degrés)</French>
+				<Spanish>Ángulo mínimo de combate (grados)</Spanish>
+				<Italian>Angolo minimo d'ingaggio (gradi)</Italian>
+				<Polish>Minimalny kąt zwalczania (stopnie)</Polish>
+				<Russian>Минимальный угол поражения (градусы)</Russian>
+				<German>Minimaler Bekämpfungswinkel (Grad)</German>
+			</Key>
+			<Key ID="STR_PHEN_ADP_MinAngle_Desc">
+				<English>Anything lower than this angle, seen from the emplacement, gets left alone. Stops guns from following a round down into the ground (and your own guys). 0 is off.</English>
+				<Czech>Vše pod tímto úhlem, z pohledu postavení, se nechá být. Zbraně pak nesledují střelu až do země (a do vlastních lidí). 0 je vypnuto.</Czech>
+				<French>Tout ce qui passe sous cet angle, vu depuis l'emplacement, est laissé tranquille. Empêche les canons de suivre un obus jusqu'au sol (et sur vos propres gars). 0 désactive.</French>
+				<Spanish>Todo lo que vaya por debajo de este ángulo, visto desde el emplazamiento, se deja en paz. Evita que los cañones sigan un proyectil hasta el suelo (y hasta tu propia gente). 0 lo desactiva.</Spanish>
+				<Italian>Tutto ciò che sta sotto questo angolo, visto dalla postazione, viene lasciato stare. Impedisce ai cannoni di seguire un proiettile fino a terra (e sui tuoi). 0 lo disattiva.</Italian>
+				<Polish>Wszystko poniżej tego kąta, patrząc od stanowiska, zostaje zostawione w spokoju. Działka nie śledzą już pocisku aż do ziemi (i swoich ludzi). 0 wyłącza.</Polish>
+				<Russian>Всё ниже этого угла, если смотреть от позиции, остаётся без внимания. Орудия больше не ведут снаряд до самой земли (и по своим). 0 выключает.</Russian>
+				<German>Alles unter diesem Winkel, von der Stellung aus gesehen, wird in Ruhe gelassen. Verhindert, dass Geschütze eine Granate bis in den Boden (und in die eigenen Leute) verfolgen. 0 ist aus.</German>
+			</Key>
+			<Key ID="STR_PHEN_ADP_MinHeight">
+				<English>Minimum Engage Height (m)</English>
+				<Czech>Minimální výška zásahu (m)</Czech>
+				<French>Hauteur minimale d'engagement (m)</French>
+				<Spanish>Altura mínima de combate (m)</Spanish>
+				<Italian>Altezza minima d'ingaggio (m)</Italian>
+				<Polish>Minimalna wysokość zwalczania (m)</Polish>
+				<Russian>Минимальная высота поражения (м)</Russian>
+				<German>Minimale Bekämpfungshöhe (m)</German>
+			</Key>
+			<Key ID="STR_PHEN_ADP_MinHeight_Desc">
+				<English>Skips anything flying lower than this above the ground. 0 is off</English>
+				<Czech>Přeskočí vše, co letí níž než tato výška nad zemí. 0 je vypnuto</Czech>
+				<French>Ignore tout ce qui vole plus bas que cette hauteur au-dessus du sol. 0 désactive</French>
+				<Spanish>Ignora todo lo que vuele más bajo que esta altura sobre el suelo. 0 lo desactiva</Spanish>
+				<Italian>Ignora tutto ciò che vola più basso di questa altezza dal suolo. 0 lo disattiva</Italian>
+				<Polish>Pomija wszystko, co leci niżej niż ta wysokość nad ziemią. 0 wyłącza</Polish>
+				<Russian>Пропускает всё, что летит ниже этой высоты над землёй. 0 выключает</Russian>
+				<German>Ignoriert alles, was tiefer als diese Höhe über dem Boden fliegt. 0 ist aus</German>
+			</Key>
 			<Key ID="STR_PHEN_ADP_AlarmEnabled">
 				<English>Incoming alarm?</English>
 				<Czech>Poplach při náletu?</Czech>

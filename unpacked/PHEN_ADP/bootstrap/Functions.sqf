@@ -522,6 +522,17 @@ PHEN_ADP_fnc_endEngage = {
     [_turret, _turret getVariable ["PHEN_ADP_proxy", objNull]] call PHEN_ADP_fnc_pauseProxy;
 };
 
+PHEN_ADP_fnc_tooLow = {
+    params [["_turret", objNull, [objNull]], ["_threat", objNull, [objNull]]];
+
+    private _threatPos = (getPosASL _threat);
+    if (((ASLToAGL _threatPos) select 2) < PHEN_ADP_minHeight) exitWith { true };
+    if (PHEN_ADP_minAngle <= 0) exitWith { false };
+
+    private _toThreat = (_threatPos vectorDiff (getPosASL _turret));
+    ((asin ((_toThreat select 2) / ((vectorMagnitude _toThreat) max 1))) < PHEN_ADP_minAngle)
+};
+
 PHEN_ADP_fnc_threatsNear = {
     params [["_turret", objNull, [objNull]], ["_center", objNull, [objNull]], ["_radius", 0, [0]]];
 
@@ -533,6 +544,7 @@ PHEN_ADP_fnc_threatsNear = {
         ((_x distance _center) <= _radius)
         && { !((_x getVariable ["PHEN_ADP_cat", 0]) in _ignored) }
         && {(_x getVariable ["PHEN_ADP_lockedUntil", 0]) <= _now}
+        && { (!([_turret, _x] call PHEN_ADP_fnc_tooLow)) }
         && {
             _launchPos = (_x getVariable ["PHEN_ADP_launchPos", []]);
             ((_launchPos isEqualTo []) || { (((getPosASL _x) vectorDistance _launchPos) > PHEN_ADP_LAUNCH_SAFE_DIST) })
@@ -634,6 +646,7 @@ PHEN_ADP_fnc_trackerTick = {
                 || {!alive _engaged}
                 || {(PHEN_ADP_threats find _engaged) isEqualTo -1}
                 || {(_engaged distance _turret) > _range}
+                || { ([_turret, _engaged] call PHEN_ADP_fnc_tooLow) }
                 || { (_now > (_turret getVariable ["PHEN_ADP_engageUntil", 1e10])) };
 
             if (!_lost) then {
@@ -1273,17 +1286,37 @@ PHEN_ADP_fnc_intercept = {
     if (_index isNotEqualTo -1) then {PHEN_ADP_threats deleteAt _index};
 
     private _isDrone = (_threat getVariable ["PHEN_ADP_cat", 0]) isEqualTo PHEN_ADP_CAT_DRONE;
-    _isCarrier = ((getText (configFile >> "CfgAmmo" >> (typeOf _threat) >> "simulation")) isEqualTo "shotSubmunitions");
+    _type = (typeOf _threat);
+    _isCarrier = ((getText (configFile >> "CfgAmmo" >> _type >> "simulation")) isEqualTo "shotSubmunitions");
+    _shooter = ((getShotParents _threat) param [0, objNull]);
     switch (true) do {
         case (_isDrone): { _threat setDamage 0.99 };
         //deleted so the carrier never spills bomblets
-        case (_isCarrier): { deleteVehicle _threat };
-        //triggerAmmo only works where the round is LOCAL
-        default { ["PHEN_ADP_triggerAmmo", _threat, _threat] call CBA_fnc_targetEvent };
+        case (_isCarrier): {
+            deleteVehicle _threat;
+            ["PHEN_ADP_killRound", [_type, _shooter, _position, true]] call CBA_fnc_remoteEvent;
+        };
+        default {
+            triggerAmmo _threat;
+            ["PHEN_ADP_killRound", [_type, _shooter, _position, false]] call CBA_fnc_remoteEvent;
+        };
     };
 
     private _burst = createVehicle [selectRandom PHEN_ADP_BURST_CLASSES, ASLToAGL _position, [], 0, "CAN_COLLIDE"];
     triggerAmmo _burst;
+};
+
+PHEN_ADP_fnc_killRound = {
+    params [["_type", "", [""]], ["_shooter", objNull, [objNull]], ["_posASL", [0, 0, 0], [[]]], ["_isCarrier", false, [false]]];
+
+    _rounds = ((nearestObjects [(ASLToAGL _posASL), [_type], 300]) select { (local _x) });
+    _sameShooter = (_rounds select { (((getShotParents _x) param [0, objNull]) isEqualTo _shooter) });
+    if (_sameShooter isNotEqualTo []) then { _rounds = _sameShooter };
+    if (_rounds isEqualTo []) exitWith {};
+
+    _round = (_rounds select 0);
+    if (_isCarrier) exitWith { deleteVehicle _round };
+    triggerAmmo _round;
 };
 
 // sound incoming siren
