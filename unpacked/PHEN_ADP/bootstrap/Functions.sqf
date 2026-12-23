@@ -445,7 +445,7 @@ PHEN_ADP_fnc_cinematicTick = {
 
     {
         _vehicle = _x;
-        _live = ((((getPos _vehicle) select 2) > PHEN_ADP_CINEMATIC_MIN_ALT)
+        _live = ((((getPos _vehicle) select 2) > PHEN_ADP_cinematicMinHeight)
             && { (isNull (attachedTo _vehicle)) }
             && { !(_vehicle in PHEN_ADP_threats) });
         if (!_live) then { continue };
@@ -607,7 +607,7 @@ PHEN_ADP_fnc_trackerTick = {
                 private _airborne = !(isTouchingGround _x) && {((getPosATL _x) select 2) > 20};
                 _airborne || {CBA_missionTime < (_x getVariable ["PHEN_ADP_droneWait", 0])}
             } else {
-                if (_cat isEqualTo PHEN_ADP_CAT_CINEMATIC) then { (((getPos _x) select 2) > PHEN_ADP_CINEMATIC_MIN_ALT) } else { true }
+                if (_cat isEqualTo PHEN_ADP_CAT_CINEMATIC) then { (((getPos _x) select 2) > PHEN_ADP_cinematicMinHeight) } else { true }
             }
         }
     }; //no exitWithhere, #select returns the exitWith value instead of array

@@ -305,14 +305,34 @@
 				<German>Show-Ziele</German>
 			</Key>
 			<Key ID="STR_PHEN_ADP_CinematicTargets_Desc">
-				<English>Classnames air defenses shoot at just for the show, the fire lands AROUND them and never kill one. Vehicles (with a crew, over 300 m up) or ammo. Comes with the OPTRE, UNSC Foundries, TKE and TCP pods, remove a class to stop it. Array of strings (e.g. ["MOD_DropPod_F"]) &lt;- keep the quotes!</English>
-				<Czech>Classnames, na které protivzdušná obrana střílí jen pro efekt, palba míří KOLEM nich a nikdy žádný nesestřelí. Vozidla (s posádkou, výš než 300 m) nebo munice. Obsahuje moduly z OPTRE, UNSC Foundries, TKE a TCP, odebráním classname ho vypnete. Pole stringů (např. ["MOD_DropPod_F"]) &lt;- uvozovky nechte!</Czech>
-				<French>Classnames sur lesquels la défense antiaérienne tire juste pour le spectacle, les tirs visent AUTOUR et n'en abattent jamais un. Véhicules (avec équipage, à plus de 300 m) ou munitions. Contient les capsules d'OPTRE, UNSC Foundries, TKE et TCP, retirez un classname pour l'arrêter. Tableau de chaînes (p. ex. ["MOD_DropPod_F"]) &lt;- gardez les guillemets !</French>
-				<Spanish>Classnames a los que la defensa antiaérea dispara solo por el espectáculo, el fuego va ALREDEDOR y nunca derriba ninguno. Vehículos (con tripulación, a más de 300 m) o munición. Incluye las cápsulas de OPTRE, UNSC Foundries, TKE y TCP, quita un classname para pararlo. Array de cadenas (p. ej. ["MOD_DropPod_F"]) &lt;- ¡deja las comillas!</Spanish>
-				<Italian>Classname a cui la difesa antiaerea spara solo per lo spettacolo, il fuoco va ATTORNO e non ne abbatte mai uno. Veicoli (con equipaggio, sopra i 300 m) o munizioni. Include i pod di OPTRE, UNSC Foundries, TKE e TCP, togli un classname per fermarlo. Array di stringhe (es. ["MOD_DropPod_F"]) &lt;- lascia le virgolette!</Italian>
-				<Polish>Classname, do których obrona przeciwlotnicza strzela tylko dla efektu, ogień idzie WOKÓŁ nich i nigdy żadnego nie zestrzeli. Pojazdy (z załogą, powyżej 300 m) albo amunicja. Zawiera kapsuły z OPTRE, UNSC Foundries, TKE i TCP, usuń classname, żeby to wyłączyć. Tablica stringów (np. ["MOD_DropPod_F"]) &lt;- zostaw cudzysłowy!</Polish>
-				<Russian>Classname, по которым ПВО стреляет только ради зрелища, огонь идёт ВОКРУГ них и никогда их не сбивает. Техника (с экипажем, выше 300 м) или боеприпасы. Уже содержит капсулы OPTRE, UNSC Foundries, TKE и TCP, удалите classname, чтобы отключить. Массив строк (напр. ["MOD_DropPod_F"]) &lt;- кавычки оставьте!</Russian>
-				<German>Classnames, auf die die Flugabwehr nur für die Show schießt, gezielt wird UM sie herum, abgeschossen wird nie einer. Fahrzeuge (mit Besatzung, über 300 m) oder Munition. Enthält die Kapseln von OPTRE, UNSC Foundries, TKE und TCP, Classname rausnehmen, um ihn abzuschalten. Array aus Strings (z. B. ["MOD_DropPod_F"]) &lt;- Anführungszeichen drinlassen!</German>
+				<English>Classnames air defenses shoot at just for the show, the fire lands AROUND them and never kill one. Vehicles (with a crew) or ammo. Comes with the OPTRE, UNSC Foundries, TKE and TCP pods, remove a class to stop it. Array of strings (e.g. ["MOD_DropPod_F"]) &lt;- keep the quotes!</English>
+				<Czech>Classnames, na které protivzdušná obrana střílí jen pro efekt, palba míří KOLEM nich a nikdy žádný nesestřelí. Vozidla (s posádkou) nebo munice. Obsahuje moduly z OPTRE, UNSC Foundries, TKE a TCP, odebráním classname ho vypnete. Pole stringů (např. ["MOD_DropPod_F"]) &lt;- uvozovky nechte!</Czech>
+				<French>Classnames sur lesquels la défense antiaérienne tire juste pour le spectacle, les tirs visent AUTOUR et n'en abattent jamais un. Véhicules (avec équipage) ou munitions. Contient les capsules d'OPTRE, UNSC Foundries, TKE et TCP, retirez un classname pour l'arrêter. Tableau de chaînes (p. ex. ["MOD_DropPod_F"]) &lt;- gardez les guillemets !</French>
+				<Spanish>Classnames a los que la defensa antiaérea dispara solo por el espectáculo, el fuego va ALREDEDOR y nunca derriba ninguno. Vehículos (con tripulación) o munición. Incluye las cápsulas de OPTRE, UNSC Foundries, TKE y TCP, quita un classname para pararlo. Array de cadenas (p. ej. ["MOD_DropPod_F"]) &lt;- ¡deja las comillas!</Spanish>
+				<Italian>Classname a cui la difesa antiaerea spara solo per lo spettacolo, il fuoco va ATTORNO e non ne abbatte mai uno. Veicoli (con equipaggio) o munizioni. Include i pod di OPTRE, UNSC Foundries, TKE e TCP, togli un classname per fermarlo. Array di stringhe (es. ["MOD_DropPod_F"]) &lt;- lascia le virgolette!</Italian>
+				<Polish>Classname, do których obrona przeciwlotnicza strzela tylko dla efektu, ogień idzie WOKÓŁ nich i nigdy żadnego nie zestrzeli. Pojazdy (z załogą) albo amunicja. Zawiera kapsuły z OPTRE, UNSC Foundries, TKE i TCP, usuń classname, żeby to wyłączyć. Tablica stringów (np. ["MOD_DropPod_F"]) &lt;- zostaw cudzysłowy!</Polish>
+				<Russian>Classname, по которым ПВО стреляет только ради зрелища, огонь идёт ВОКРУГ них и никогда их не сбивает. Техника (с экипажем) или боеприпасы. Уже содержит капсулы OPTRE, UNSC Foundries, TKE и TCP, удалите classname, чтобы отключить. Массив строк (напр. ["MOD_DropPod_F"]) &lt;- кавычки оставьте!</Russian>
+				<German>Classnames, auf die die Flugabwehr nur für die Show schießt, gezielt wird UM sie herum, abgeschossen wird nie einer. Fahrzeuge (mit Besatzung) oder Munition. Enthält die Kapseln von OPTRE, UNSC Foundries, TKE und TCP, Classname rausnehmen, um ihn abzuschalten. Array aus Strings (z. B. ["MOD_DropPod_F"]) &lt;- Anführungszeichen drinlassen!</German>
+			</Key>
+			<Key ID="STR_PHEN_ADP_CinematicMinHeight">
+				<English>Cinematic Minimum Height (m)</English>
+				<Czech>Minimální výška cílů pro efekt (m)</Czech>
+				<French>Hauteur minimale des cibles de spectacle (m)</French>
+				<Spanish>Altura mínima de los objetivos de espectáculo (m)</Spanish>
+				<Italian>Altezza minima dei bersagli scenici (m)</Italian>
+				<Polish>Minimalna wysokość celów pokazowych (m)</Polish>
+				<Russian>Минимальная высота зрелищных целей (м)</Russian>
+				<German>Mindesthöhe für Show-Ziele (m)</German>
+			</Key>
+			<Key ID="STR_PHEN_ADP_CinematicMinHeight_Desc">
+				<English>Cinematic vehicles only get shot at above this height. Under 100 some of the fire can hit the ground</English>
+				<Czech>Na vozidla pro efekt se střílí jen nad touto výškou. Pod 100 může část palby zasáhnout zem</Czech>
+				<French>Les véhicules de spectacle ne sont visés qu'au-dessus de cette hauteur. Sous 100, une partie des tirs peut toucher le sol</French>
+				<Spanish>A los vehículos de espectáculo solo se les dispara por encima de esta altura. Por debajo de 100, parte del fuego puede dar en el suelo</Spanish>
+				<Italian>Ai veicoli scenici si spara solo sopra questa altezza. Sotto i 100 parte del fuoco può colpire il suolo</Italian>
+				<Polish>Do pojazdów pokazowych strzela się tylko powyżej tej wysokości. Poniżej 100 część ognia może trafić w ziemię</Polish>
+				<Russian>По зрелищной технике стреляют только выше этой высоты. Ниже 100 часть огня может попасть в землю</Russian>
+				<German>Auf Show-Fahrzeuge wird nur über dieser Höhe geschossen. Unter 100 kann ein Teil des Feuers den Boden treffen</German>
 			</Key>
 			<Key ID="STR_PHEN_ADP_ShootCinematic">
 				<English>Shoot at cinematic targets?</English>

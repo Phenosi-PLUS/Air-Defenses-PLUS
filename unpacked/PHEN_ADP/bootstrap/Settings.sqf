@@ -137,6 +137,16 @@
 ] call CBA_fnc_addSetting;
 
 [
+    "PHEN_ADP_cinematicMinHeight",
+    "SLIDER",
+    [localize "STR_PHEN_ADP_CinematicMinHeight", localize "STR_PHEN_ADP_CinematicMinHeight_Desc"],
+    ["Air Defenses PLUS", localize "STR_PHEN_ADP_Cat_Threats"],
+    [25, 1000, 300, 0],
+    1,
+    {}
+] call CBA_fnc_addSetting;
+
+[
     "PHEN_ADP_rangeMultiplier",
     "SLIDER",
     [localize "STR_PHEN_ADP_RangeMultiplier", localize "STR_PHEN_ADP_RangeMultiplier_Desc"],

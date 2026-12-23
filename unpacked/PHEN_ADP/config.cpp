@@ -6,9 +6,9 @@ class CfgPatches {
 		url = "https://discord.gg/UnQAQMKGdS";
 		requiredVersion = 2.10;
 
-		version = 1.4.0;
-		versionStr = "1.4.0";
-		versionAr[] = {1,4,0};
+		version = 1.5.0;
+		versionStr = "1.5.0";
+		versionAr[] = {1,5,0};
 
 		requiredAddons[] = {
 			"cba_settings",
