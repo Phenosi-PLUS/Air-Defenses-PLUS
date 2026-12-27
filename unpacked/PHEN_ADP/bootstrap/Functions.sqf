@@ -789,7 +789,7 @@ PHEN_ADP_fnc_engageGun = {
     private _proxy = _turret call PHEN_ADP_fnc_getProxy;
     if (isNull _proxy) exitWith {[_turret] call PHEN_ADP_fnc_endEngage};
 
-    _proxy call PHEN_ADP_fnc_crewProxy;
+    [_proxy, _turret] call PHEN_ADP_fnc_crewProxy;
 
     _turret setVariable ["PHEN_ADP_engageSpeed", _configSetup getOrDefault ["muzzleSpeed", 900]];
     _turret setVariable ["PHEN_ADP_engageShotAt", 0];
@@ -836,7 +836,7 @@ PHEN_ADP_fnc_engageMissile = {
 
     private _proxy = _turret call PHEN_ADP_fnc_getProxy;
     if (!isNull _proxy) then {
-        _proxy call PHEN_ADP_fnc_crewProxy;
+        [_proxy, _turret] call PHEN_ADP_fnc_crewProxy;
         _offset = [0, 5, 0];
         if ((_target getVariable ["PHEN_ADP_cat", 0]) isEqualTo PHEN_ADP_CAT_CINEMATIC) then { _offset = (call PHEN_ADP_fnc_cinematicOffset) };
         detach _proxy;
@@ -979,7 +979,7 @@ PHEN_ADP_fnc_getProxyGroup = {
 
 // crew the proxy and put its crew in the shared group
 PHEN_ADP_fnc_crewProxy = {
-    params [["_proxy", objNull, [objNull]]];
+    params [["_proxy", objNull, [objNull]], ["_turret", objNull, [objNull]]];
 
     if (isNull _proxy) exitWith {};
     if ((crew _proxy) isNotEqualTo []) exitWith {};
@@ -994,7 +994,9 @@ PHEN_ADP_fnc_crewProxy = {
     } forEach _units;
 
     private _spawnedIn = group (_units select 0);
-    private _shared = [side (_units select 0)] call PHEN_ADP_fnc_getProxyGroup;
+    private _crewSide = (side (_units select 0));
+    private _shared = [_crewSide] call PHEN_ADP_fnc_getProxyGroup;
+    if !([_crewSide, (side _turret)] call BIS_fnc_sideIsEnemy) then { { _x addRating -10000 } forEach _units };
 
     if (isNull _shared || {_spawnedIn isEqualTo _shared}) exitWith {};
 
@@ -1017,13 +1019,17 @@ PHEN_ADP_fnc_shareProxy = {
 PHEN_ADP_fnc_getProxy = {
     params [["_turret", objNull, [objNull]]];
 
-    private _proxy = _turret getVariable ["PHEN_ADP_proxy", objNull];
-    if (!isNull _proxy) exitWith {_proxy}; //ONLY one!
-
     private _turretSide = side _turret;
     private _pick = PHEN_ADP_PROXY_BY_SIDE findIf {[_x select 0, _turretSide] call BIS_fnc_sideIsEnemy};
     private _class = PHEN_ADP_PROXY_FALLBACK;
     if (_pick isNotEqualTo -1) then {_class = (PHEN_ADP_PROXY_BY_SIDE select _pick) select 1};
+
+    private _proxy = _turret getVariable ["PHEN_ADP_proxy", objNull];
+    if ((typeOf _proxy) isEqualTo _class) exitWith {_proxy}; //ONLY one!
+    if (!isNull _proxy) then {
+        deleteVehicleCrew _proxy;
+        deleteVehicle _proxy;
+    };
 
     _proxy = createVehicle [_class, [0, 0, 500], [], 0, "CAN_COLLIDE"];
     _proxy setVariable ["zen_common_autoAddObject", false]; // ZEN autoadd compat
